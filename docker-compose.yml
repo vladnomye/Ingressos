@@ -9,7 +9,7 @@ services:
     volumes:
       - ./:/var/www/ingressos
     networks:
-      - conexao
+      - connection
 
   nginx:
     image: nginx:latest
@@ -17,11 +17,11 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - ./public:/var/www/ingressos/public
+      - ./:/var/www/ingressos/
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
     networks:
-      - conexao
+      - connection
 
 networks:
-  conexao:
+  connection:
     driver: bridge

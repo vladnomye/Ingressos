@@ -6,12 +6,15 @@ use ingressos\Response;
 
 class StatusCodeTest extends TestCase
 {
-    private const envFalse =  ['environment' => 'dev', 'version' => '0.0.0'];
+    private const envFalse =  [
+        'environment' => 'dev', 
+        'version' => '0.0.0'
+        ];
     
     public function testCheckStatusCodeUnknowRoute()
     {
-        $resposta = new Response;
-        $statusTest = $resposta->init('/rotaFalsa');
+        $response = new Response;
+        $statusTest = $response->init('/falseRoute');
         $this->assertEquals(404, $statusTest['status']);
     }
 
@@ -22,11 +25,11 @@ class StatusCodeTest extends TestCase
         $this->assertEquals(200, $statusTest['status']);
     }
     
-    public function testCheckStatusBodyRouteSaude()
+    public function testCheckStatusBodyRouteHealth()
     {
-        $resposta = new Response;
-        $statusTest = $resposta->saude(self::envFalse, '/saude');
+        $response = new Response;
+        $statusTest = $response->health(self::envFalse, '/saude');
         $this->assertEquals(200, $statusTest['status']);
-        $this->assertEquals('dev', $statusTest['ambiente']);
+        $this->assertEquals('dev', $statusTest['environment']);
     }
 }
