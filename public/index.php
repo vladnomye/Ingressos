@@ -11,7 +11,7 @@ $environment = $_ENV['ENVIRONMENT'];
 $appVersion = $_ENV['APP_VERSION'];
 
 $env = [
-   'version' => $appVersion, 
+    'version' => $appVersion, 
     'environment' => $environment
     ];
 
@@ -21,10 +21,14 @@ $responseUrl = new Response;
 switch ($uri) {
     case '/' :
         $response = $responseUrl->init($uri);
+        header('Content-type: application/json');
+        echo $response;
         http_response_code();
         break;
-    case '/saude' :
-        $response = $responseUrl->saude($env, $uri);
+    case '/health' :
+        $response = $responseUrl->health($env, $uri);
+        header('Content-type: application/json');
+        echo $response;
         http_response_code();
         break;
     default : 

@@ -14,13 +14,13 @@ class Response
             'status' => 200,
             'mensagem' => 'Voce esta na rota home'
         ];
-        var_dump($status);
-        return $status;
+        $statusJson = json_encode($status, JSON_PRETTY_PRINT);
+        return $statusJson;
     }
     
-    public function saude(array $env, string $uri)
+    public function health(array $env, string $uri)
     {
-        if($uri != '/saude')
+        if($uri != '/health')
         {
             throw new \Exception ("Uri não identificada, passada como parametro da função " . strtoupper( __FUNCTION__));
             return ['status' => 500];
@@ -33,11 +33,11 @@ class Response
         }
          $status = [
             'status' => 200,
-            'ambiente' => $env['environment'],
+            'environment' => $env['environment'],
             'version' => $env['version'],
-            'mensagem' => 'Voce esta na rota saude'
+            'message' => 'Voce esta na rota saude'
         ];
-        var_dump($status);
-        return $status;
+        $statusJson = json_encode($status, JSON_PRETTY_PRINT);
+        return $statusJson;
     }
 }
