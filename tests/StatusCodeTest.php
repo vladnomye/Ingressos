@@ -28,7 +28,7 @@ class StatusCodeTest extends TestCase
     public function testCheckStatusBodyRouteHealth()
     {
         $response = new Response;
-        $statusTest = $response->health(self::envFalse, '/health');
+        $statusTest = $response->health(self::envFalse, '/saude');
         $this->assertEquals(200, $statusTest['status']);
         $this->assertEquals('dev', $statusTest['environment']);
     }

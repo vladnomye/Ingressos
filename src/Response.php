@@ -12,7 +12,7 @@ class Response
         }
         $status = [
             'status' => 200,
-            'mensagem' => 'Voce esta na rota home'
+            'message' => 'Voce esta na rota home'
         ];
         $statusJson = json_encode($status, JSON_PRETTY_PRINT);
         return $statusJson;
@@ -20,7 +20,7 @@ class Response
     
     public function health(array $env, string $uri)
     {
-        if($uri != '/health')
+        if($uri != '/saude')
         {
             throw new \Exception ("Uri não identificada, passada como parametro da função " . strtoupper( __FUNCTION__));
             return ['status' => 500];

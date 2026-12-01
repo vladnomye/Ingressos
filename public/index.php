@@ -25,7 +25,7 @@ switch ($uri) {
         echo $response;
         http_response_code();
         break;
-    case '/health' :
+    case '/saude' :
         $response = $responseUrl->health($env, $uri);
         header('Content-type: application/json');
         echo $response;
