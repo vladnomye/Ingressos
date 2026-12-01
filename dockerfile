@@ -1,8 +1,5 @@
 FROM php:8.4-fpm
 
-ARG ENVIRONMENT=dev
-ENV ENVIRONMENT=${ENVIRONMENT}
-
 #Bibiliotecas
 RUN apt-get update && apt-get install -y \ 
 libicu-dev \ 
