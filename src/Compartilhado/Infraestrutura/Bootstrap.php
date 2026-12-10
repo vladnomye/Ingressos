@@ -1,24 +1,17 @@
 <?php
 namespace ingressos\Compartilhado\Infraestrutura;
 
-use ingressos\Compartilhado\Infraestrutura\Rotas;
-use Dotenv\Dotenv;
+error_reporting(E_ERROR | E_PARSE);
+
+use ingressos\Compartilhado\Infraestrutura\Routes;
+use ingressos\Compartilhado\Infraestrutura\Request;
+use ingressos\Compartilhado\Infraestrutura\Router;
 
 class Bootstrap {
-
-    public static function init()
+    
+    public function init() : void
     {
-        $dotenv = Dotenv::createImmutable(__DIR__ . '/../../..');
-        $dotenv->load();
-
-        $environment = $_ENV['ENVIRONMENT'];
-        $appVersion = $_ENV['APP_VERSION'];
-
-        $env = [
-            'version' => $appVersion, 
-            'environment' => $environment
-        ];
-        
-        Rotas::rotas($env);
+        Routes::routes();
+        Request::dispatch(Router::routes());
     }
 }
