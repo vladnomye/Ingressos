@@ -5,7 +5,7 @@ use ingressos\Compartilhado\Infraestrutura\Response;
 use Dotenv\Dotenv;
 
 class Health {
-
+    
     public static function env() : array
     {
         $dotenv = Dotenv::createImmutable(__DIR__ . '/../../..');

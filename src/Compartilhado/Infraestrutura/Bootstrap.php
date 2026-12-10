@@ -12,6 +12,6 @@ class Bootstrap {
     public function init() : void
     {
         Routes::routes();
-        Request::dispatch(Router::routes());
+        Request::dispatch(Router::routes(), $_SERVER['REQUEST_URI']);
     }
 }

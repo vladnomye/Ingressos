@@ -4,7 +4,7 @@ namespace ingressos\Compartilhado\Infraestrutura;
 class Router {
 
     private static array $routes = [];
-    
+
     public static function get(string $path, string $action) : void
     {
         self::$routes[] = [
@@ -41,7 +41,7 @@ class Router {
         ];
     }
 
-    public static function routes()
+    public static function routes() : array
     {
         return self::$routes;
     }

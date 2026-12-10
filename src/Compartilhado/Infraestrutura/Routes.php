@@ -9,5 +9,6 @@ class Routes {
   {
     Router::get('/', 'Home@index');
     Router::get('/saude', 'Health@index');
+    Router::get('/eventos/{id}', 'Eventos@index');
   }
 }

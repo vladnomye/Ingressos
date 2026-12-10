@@ -5,7 +5,7 @@ use ingressos\Compartilhado\Infraestrutura\Response;
 
 class Home {
 
-    public function index()
+    public function index() : void
     {
         $status = [
             'status' => Response::OK,
