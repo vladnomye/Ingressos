@@ -4,12 +4,10 @@
 - Configurar o roteamento
 
 ## Problemas
-- Nunca aprendi de fato como configurar autoload.
-- Não há plugins, muito menos auto-completes que auxiliem nos 'use'.
+- Nos dias atuais, com frameworks diversos, configurar uma api por conta própria é raro, ferramentas como o Laravel já conseguem lidar com praticamente todo o roteamento, portanto considero que para um bom projeto de aprendizado, construir sua própria api do zero, seja algo necessário.
 
 ## Decisões
-- Pesquisar por repositórios de exemplo para configuração de autoload, foi eficaz.
-- A pesquisa e os constantes testes me permitiram entender como usar as configs do composer.json.
+- Construir o roteamento sem uso de framework.
 
 ## Observações
-- Tenho certeza de que não vou mais esquecer como se instala e configura o composer autoload, o tempo perdido tentando fazer funcionar foi doloroso demais pra ser esquecido tão facilmente.
+- Foi particularmente difícil, e mesmo tendo 'terminado' eu ainda nem finalizei por completo, minha url não reconhece query params ainda, o que é algo que terei que lidar futuramente, mas para um início, já está bom.
