@@ -1,6 +1,7 @@
 <?php
 namespace ingressos\Catalogo\Aplicacao;
 
+use ingressos\Compartilhado\Infraestrutura\Request;
 use ingressos\Compartilhado\Infraestrutura\Response;
 use Dotenv\Dotenv;
 
@@ -20,16 +21,15 @@ class Health {
         ];
     }
    
-    public function index() : void
+    public function index(Request $request, Response $response) : void
     {
         $env = self::env();
 
-         $status = [
-            'status' => Response::OK,
+        $response::json([
+            'status' => $response::OK,
             'environment' => $env['environment'],
             'version' => $env['version'],
             'message' => 'Voce esta na rota saude'
-        ];
-        Response::json($status);
+        ]);
     }
 }

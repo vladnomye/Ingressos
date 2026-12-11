@@ -1,32 +1,28 @@
 <?php
 namespace ingressos\Compartilhado\Infraestrutura;
 
-use ingressos\Compartilhado\Infraestrutura\Response;
- 
 class Request
 {
+    public static array $allowedMethods = [
+        'GET', 'POST', 'UPDATE', 'DELETE'
+    ];
 
-    public static function method() : string 
-    {
-        return $_SERVER["REQUEST_METHOD"];
-    }
-
-    /**
-     * @param array<string> $routes
-     */
-    public static function dispatch(array $routes, string $server) : void
+    public static function dispatch(array $routes, string $server, string $urlMethod)
     {
         $prefixCatalog = 'ingressos\\Catalogo\\Aplicacao\\';
-
+     
+        $server !== '/' && $server = rtrim($server, '/');
+        
         $routeFound = false;
 
         foreach ($routes as $route) {
             $pattern = '#^'. preg_replace('/{id}/', '([\w-]+)', $route['path']) .'$#';
-            
-            if (preg_match($pattern, $server, $matches) && $route['method'] == self::method()) {
+
+            if (preg_match($pattern, $server, $matches) && in_array($route['method'], self::$allowedMethods)) {
+                array_shift($matches);
                 $routeFound = true;
 
-                if ($route['method'] !== self::method()) {
+                if ($route['method'] !== $urlMethod) {
                     Response::json([
                         'error'   => 'true',
                         'success' => 'false',
@@ -34,13 +30,13 @@ class Request
                     ], http_response_code(Response::ERROR_405));
                     return;
                 }
-
+                
                 [$catalog, $action] = explode('@', $route['action']);
                 
                 $catalog = $prefixCatalog . $catalog;
                 
                 $extendCatalog = new $catalog();
-                $extendCatalog->$action();
+                $extendCatalog->$action(new Request, new Response, $matches);
             }
         }
         
