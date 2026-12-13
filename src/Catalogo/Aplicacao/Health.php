@@ -30,6 +30,6 @@ class Health {
             'environment' => $env['environment'],
             'version' => $env['version'],
             'message' => 'Voce esta na rota saude'
-        ]);
+        ], $response::OK);
     }
 }

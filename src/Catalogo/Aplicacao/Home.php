@@ -11,6 +11,6 @@ class Home {
         $response::json([
             'status' => $response::OK,
             'message' => 'Voce esta na rota home',
-        ]);
+        ],$response::OK);
     }
 }
