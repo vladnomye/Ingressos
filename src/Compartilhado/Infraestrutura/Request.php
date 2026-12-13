@@ -26,13 +26,14 @@ class Request
                     Response::json([
                         'error'   => 'true',
                         'success' => 'false',
-                        'message' => 'Method not allowed.'
+                        'message' => 'Metodo nao permitido.'
                     ], http_response_code(Response::ERROR_405));
                     return;
                 }
                 
                 [$catalog, $action] = explode('@', $route['action']);
-                
+                $matches = $matches[0];
+                       
                 $catalog = $prefixCatalog . $catalog;
                 
                 $extendCatalog = new $catalog();
@@ -44,7 +45,7 @@ class Request
             Response::json([
                 'error'   => 'true',
                 'success' => 'false',
-                'message' => 'Route not found.'
+                'message' => 'Rota nao encontrada.'
             ], http_response_code(Response::ERROR_404));
             return;
         }
