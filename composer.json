@@ -16,6 +16,6 @@
     },
     "scripts": {
         "test": "vendor/bin/phpunit",
-        "stan": "vendor/bin/phpstan analyse -l 6 src tests"
+        "stan": "vendor/bin/phpstan analyse -l max src tests"
     }
 }

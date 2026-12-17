@@ -8,7 +8,6 @@ use ingressos\Catalogo\Dominio\StatusSessao;
 
 class EventosEmMemoria
 {
-
     public function getAllowedEvents() : array
     {
         return $allowedEvents = [
@@ -22,9 +21,9 @@ class EventosEmMemoria
             ),
             'sector' => new Setor(
                 nome: 'Setor 1',
-                preco: 100
+                preco: '800.19'
             ),
-            'session' => Sessao::Manha,
+            'session' => new Sessao('01-12-2026'),
             'status' => StatusSessao::Disponivel,
             'description' => 'Primeiro evento de teste permitido'
             ],
@@ -39,9 +38,9 @@ class EventosEmMemoria
             ),
             'sector' => new Setor(
                 nome: 'Setor 2',
-                preco: 200
+                preco: '100.50'
             ),
-            'session' => Sessao::Tarde,
+            'session' => new Sessao('11-01-2027'),
             'status' => StatusSessao::Esgotado,
             'description' => 'Segundo evento de teste permitido'
             ]

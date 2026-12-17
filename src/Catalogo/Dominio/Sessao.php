@@ -1,9 +1,16 @@
 <?php
 namespace ingressos\Catalogo\Dominio;
 
-Enum Sessao:string
+use DateTimeImmutable;
+
+class Sessao
 {
-    case Manha = 'Manha'; 
-    case Tarde = 'Tarde'; 
-    case Noite = 'Noite'; 
+    public DateTimeImmutable $date;
+
+    public function __construct(
+        string $date
+    )
+    {
+        $this->date = new DateTimeImmutable($date);
+    }
 }
