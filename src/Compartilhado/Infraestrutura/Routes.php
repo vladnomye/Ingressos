@@ -1,14 +1,11 @@
 <?php
-namespace ingressos\Compartilhado\Infraestrutura;
-
 use ingressos\Compartilhado\Infraestrutura\Router;
 
-class Routes {
+use ingressos\Catalogo\Aplicacao\Home;
+use ingressos\Catalogo\Aplicacao\Health;
+use ingressos\Catalogo\Aplicacao\Eventos;
 
-  public static function routes() : void
-  {
-    Router::get('/', 'Home@index');
-    Router::get('/saude', 'Health@index');
-    Router::get('/eventos/{id}', 'Eventos@index');
-  }
-}
+Router::get('/',  Home::class .'@index');
+Router::get('/saude', Health::class .'@index');
+Router::get('/eventos', Eventos::class .'@index');
+Router::get('/eventos/{id}', Eventos::class .'@search');

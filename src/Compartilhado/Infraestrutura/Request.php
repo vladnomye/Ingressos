@@ -9,8 +9,6 @@ class Request
 
     public static function dispatch(array $routes, string $server, string $urlMethod)
     {
-        $prefixCatalog = 'ingressos\\Catalogo\\Aplicacao\\';
-     
         $server !== '/' && $server = rtrim($server, '/');
         
         $routeFound = false;
@@ -27,14 +25,12 @@ class Request
                         'error'   => 'true',
                         'success' => 'false',
                         'message' => 'Metodo nao permitido.'
-                    ], http_response_code(Response::ERROR_405));
+                    ], Response::ERROR_405);
                     return;
                 }
                 
                 [$catalog, $action] = explode('@', $route['action']);
                 $matches = $matches[0];
-                       
-                $catalog = $prefixCatalog . $catalog;
                 
                 $extendCatalog = new $catalog();
                 $extendCatalog->$action(new Request, new Response, $matches);
@@ -43,10 +39,11 @@ class Request
         
         if (!$routeFound) {
             Response::json([
+                'status' => Response::ERROR_404,
                 'error'   => 'true',
                 'success' => 'false',
                 'message' => 'Rota nao encontrada.'
-            ], http_response_code(Response::ERROR_404));
+            ], Response::ERROR_404);
             return;
         }
     }
